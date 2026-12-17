@@ -1,0 +1,25 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  language:
+    strict-casts: true
+    strict-raw-types: true
+  errors:
+    unused_import: warning
+    unused_local_variable: warning
+    dead_code: warning
+  exclude:
+    # 严格类型检查暂不应用于测试文件（测试中 dynamic 使用较多）
+    - test/**
+    - build/**
+
+linter:
+  rules:
+    # 类型安全
+    - avoid_dynamic_calls
+    # 代码质量
+    - prefer_const_constructors
+    - prefer_const_declarations
+    - unnecessary_this
+    # 异步安全
+    - unawaited_futures

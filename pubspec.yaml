@@ -1,0 +1,49 @@
+name: framework
+description: "Shared Flutter foundation for GunLabs apps: services, routing/i18n plumbing, dialogs and legacy compatibility widgets."
+version: 0.1.0
+publish_to: 'none'
+
+environment:
+  sdk: ^3.10.3
+  flutter: ">=3.10.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # https://github.com/jonataslaw/getx/blob/master/README.zh-cn.md
+  get: ^4.6.6
+  flutter_secure_storage: ^10.0.0
+  shared_preferences: ^2.3.4
+  package_info_plus: ^8.0.3
+  lunar: ^1.7.3
+  animations: ^2.0.11
+  fluttertoast: ^9.1.0
+  haptic_feedback: ^0.5.1+1
+  share_plus: ^10.1.4
+  file_picker: ^10.0.0
+  # flutter_localizations is provided by the Flutter SDK
+  audioplayers: ^6.4.0
+  permission_handler: ^12.0.0+1
+  connectivity_plus: ^6.1.4
+  timelines_plus: ^1.0.6
+  volume_controller: ^3.3.3
+  data_table_2: ^2.6.0
+  flutter_svg: ^2.1.0
+  crypto: ^3.0.6
+  in_app_purchase: ^3.2.3
+  url_launcher: ^6.3.1
+  flutter_slidable: ^3.1.2
+  intl: ^0.20.2
+  path_provider: ^2.1.5
+  path: ^1.9.0
+
+  flutter_localizations:
+    sdk: flutter
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  assets:
+    - assets/json/
