@@ -1,7 +1,7 @@
 
 import 'dart:io';
 
-import 'package:file_picker/file_picker.dart';
+import 'package:file_selector/file_selector.dart';
 import 'package:flutter/services.dart';
 import '../core/fx_result.dart';
 import '../di/fx_service_locator.dart';
@@ -21,19 +21,17 @@ class FileService {
   /// - [FxFailure] 发生异常
   Future<FxResult<File?>> pickerJsonFile({String? dialogTitle}) async {
     try {
-      final result = await FilePicker.platform.pickFiles(
-        type: FileType.custom,
-        allowedExtensions: ['json'],
-        allowMultiple: false,
-        dialogTitle: dialogTitle ?? '请选择导入文件',
-        lockParentWindow: true,
-        withData: true,
-        withReadStream: true,
+      final file = await openFile(
+        acceptedTypeGroups: const [
+          XTypeGroup(
+            label: 'JSON',
+            extensions: <String>['json'],
+            uniformTypeIdentifiers: <String>['public.json'],
+          ),
+        ],
+        confirmButtonText: dialogTitle ?? '请选择导入文件',
       );
-      if (result != null && result.files.isNotEmpty) {
-        return FxResult.success(File(result.files.first.path!));
-      }
-      return const FxResult.success(null); // 用户取消
+      return FxResult.success(file == null ? null : File(file.path));
     } on PlatformException catch (e, st) {
       LogService.instance.error('FileService', 'pickerJsonFile PlatformException', error: e, stackTrace: st);
       return FxResult.failure(e, 'pickerJsonFile PlatformException');
@@ -49,19 +47,17 @@ class FileService {
   /// - [FxFailure] 发生异常
   Future<FxResult<File?>> pickerCSVFile({String? dialogTitle}) async {
     try {
-      final result = await FilePicker.platform.pickFiles(
-        type: FileType.custom,
-        allowedExtensions: ['csv'],
-        allowMultiple: false,
-        dialogTitle: dialogTitle ?? '请选择导入文件',
-        lockParentWindow: true,
-        withData: true,
-        withReadStream: true,
+      final file = await openFile(
+        acceptedTypeGroups: const [
+          XTypeGroup(
+            label: 'CSV',
+            extensions: <String>['csv'],
+            uniformTypeIdentifiers: <String>['public.comma-separated-values-text'],
+          ),
+        ],
+        confirmButtonText: dialogTitle ?? '请选择导入文件',
       );
-      if (result != null && result.files.isNotEmpty) {
-        return FxResult.success(File(result.files.first.path!));
-      }
-      return const FxResult.success(null); // 用户取消
+      return FxResult.success(file == null ? null : File(file.path));
     } on PlatformException catch (e, st) {
       LogService.instance.error('FileService', 'pickerCSVFile PlatformException', error: e, stackTrace: st);
       return FxResult.failure(e, 'pickerCSVFile PlatformException');
@@ -82,18 +78,10 @@ class FileService {
     /// 使用 FileType.custom + allowedExtensions 来选择 SQLite 文件 是存在bug的
     /// 因此这里使用 FileType.any 来选择 SQLite 文件
     try {
-      final result = await FilePicker.platform.pickFiles(
-        type: FileType.any,
-        allowMultiple: false,
-        dialogTitle: dialogTitle ?? '请选择导入文件',
-        lockParentWindow: true,
-        withData: true,
-        withReadStream: true,
+      final file = await openFile(
+        confirmButtonText: dialogTitle ?? '请选择导入文件',
       );
-      if (result != null && result.files.isNotEmpty) {
-        return FxResult.success(File(result.files.first.path!));
-      }
-      return const FxResult.success(null); // 用户取消
+      return FxResult.success(file == null ? null : File(file.path));
     } on PlatformException catch (e, st) {
       LogService.instance.error('FileService', 'pickerSQLiteFile PlatformException', error: e, stackTrace: st);
       return FxResult.failure(e, 'pickerSQLiteFile PlatformException');
