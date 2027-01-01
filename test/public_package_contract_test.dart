@@ -9,7 +9,7 @@ void main() {
     final license = File('LICENSE').readAsStringSync();
     expect(pubspec, contains('name: framework'));
     expect(pubspec, contains("publish_to: 'none'"));
-    expect(pubspec, contains('version: 0.1.0'));
+    expect(pubspec, contains('version: 0.2.0'));
     expect(license, contains('MIT License'));
     expect(license, contains('Copyright (c) 2026 GunLabs'));
     expect(readme, contains('framework_core.dart'));

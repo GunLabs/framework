@@ -1,6 +1,6 @@
 name: framework
 description: "Shared Flutter foundation for GunLabs apps: services, routing/i18n plumbing, dialogs and legacy compatibility widgets."
-version: 0.1.0
+version: 0.2.0
 publish_to: 'none'
 
 environment:
